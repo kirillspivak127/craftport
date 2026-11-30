@@ -1,4 +1,4 @@
-package dev.craftport.web;
+package dev.craftport.web.global;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,7 +12,7 @@ import dev.craftport.app.ServerNotFoundException;
 import dev.craftport.runtime.DockerException;
 import dev.craftport.store.ServerConfigException;
 
-@RestControllerAdvice
+@RestControllerAdvice(basePackages = "dev.craftport.web.api")
 public class ApiExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
 

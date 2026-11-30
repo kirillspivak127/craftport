@@ -1,4 +1,4 @@
-package dev.craftport.web;
+package dev.craftport.web.api;
 
 import java.util.List;
 
