@@ -20,6 +20,7 @@
                     <th>Loader</th>
                     <th>Память</th>
                     <th>Игроки</th>
+                    <th class="text-end pe-4">Действия</th>
                 </tr>
             </thead>
             <tbody>
@@ -33,6 +34,31 @@
                     <td>{{.Loader.Type}}{{if .Loader.Version}} {{.Loader.Version}}{{end}}</td>
                     <td>{{.Memory}}</td>
                     <td>{{.MaxPlayers}}</td>
+                    <td class="text-end pe-4">
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <form method="post" action="/servers/{{.ID}}/deploy">
+                                <button type="submit" class="btn btn-primary btn-sm" hx-post="/servers/{{.ID}}/deploy"
+                                    hx-target="#flash" hx-swap="innerHTML" hx-disabled-elt="this" hx-indicator="this">
+                                    Развернуть
+                                    <span class="spinner-border spinner-border-sm htmx-indicator ms-1" role="status"
+                                        aria-hidden="true"></span>
+                                </button>
+                            </form>
+
+                            <form method="post" action="/servers/{{.ID}}/stop">
+                                <button type="submit" class="btn btn-outline-danger btn-sm"
+                                    hx-post="/servers/{{.ID}}/stop" hx-target="#flash" hx-swap="innerHTML"
+                                    hx-disabled-elt="this" hx-indicator="this"
+                                    hx-confirm="Остановить сервер {{.Name}}?">
+                                    Остановить
+                                    <span class="spinner-border spinner-border-sm htmx-indicator ms-1" role="status"
+                                        aria-hidden="true"></span>
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
                 </tr>
                 {{end}}
             </tbody>
