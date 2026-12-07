@@ -41,5 +41,31 @@ func main() {
 		fmt.Fprintln(w, "ok")
 	})
 
+	runtime := app.NewDockerRuntime("servers")
+
+	mux.HandleFunc("POST /debug/servers/{id}/deploy", func(w http.ResponseWriter, r *http.Request) {
+		server, err := store.Load(r.PathValue("id"))
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+
+		if err := runtime.Deploy(r.Context(), server); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+
+		fmt.Fprintln(w, "ok")
+	})
+
+	mux.HandleFunc("POST /debug/servers/{id}/stop", func(w http.ResponseWriter, r *http.Request) {
+		if err := runtime.Stop(r.Context(), r.PathValue("id")); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+
+		fmt.Fprintln(w, "ok")
+	})
+
 	log.Fatal(http.ListenAndServe(":8080", mux))
 }
