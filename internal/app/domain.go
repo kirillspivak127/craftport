@@ -66,8 +66,8 @@ var nickRegex = regexp.MustCompile("^[A-Za-z0-9_]{3,16}$")
 var serverPropertiesKeyRegex = regexp.MustCompile("^[A-Za-z0-9._-]+$")
 
 func (s Server) Validate() error {
-	if !idRegex.MatchString(s.ID) {
-		return fmt.Errorf("invalid server id %q: %w", s.ID, ErrInvalid)
+	if err := ValidateServerID(s.ID); err != nil {
+		return err
 	}
 	if strings.TrimSpace(s.Name) == "" {
 		return fmt.Errorf("server name must not be blank: %w", ErrInvalid)
@@ -123,6 +123,14 @@ func validateNicks(field string, nicks []string) error {
 		if !nickRegex.MatchString(nick) {
 			return fmt.Errorf("%s contains invalid nickname %q: %w", field, nick, ErrInvalid)
 		}
+	}
+
+	return nil
+}
+
+func ValidateServerID(id string) error {
+	if !idRegex.MatchString(id) {
+		return fmt.Errorf("invalid server id %q: %w", id, ErrInvalid)
 	}
 
 	return nil
