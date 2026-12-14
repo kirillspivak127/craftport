@@ -53,6 +53,17 @@ public class ServersPageController {
 
     @GetMapping("/")
     String list(Model model) {
+        addServersModel(model);
+        return "servers";
+    }
+
+    @GetMapping("/servers/panel")
+    String serversPanel(Model model) {
+        addServersModel(model);
+        return "servers :: servers-panel";
+    }
+
+    private void addServersModel(Model model) {
         var servers = serverService.list();
         Map<String, ContainerStatus> statuses = new HashMap<>();
         for (var server : servers) {
@@ -61,7 +72,6 @@ public class ServersPageController {
 
         model.addAttribute("servers", servers);
         model.addAttribute("statuses", statuses);
-        return "servers";
     }
 
     @GetMapping("/servers/new")
@@ -90,7 +100,7 @@ public class ServersPageController {
                 try {
                     results = modrinthClient.search(query, server.minecraft(), server.loader().type());
                 } catch (RuntimeException e) {
-                    model.addAttribute("error", e.getMessage());
+                    model.addAttribute("searchError", e.getMessage());
                 }
             }
 
@@ -200,6 +210,28 @@ public class ServersPageController {
             redirectAttributes.addFlashAttribute("error", "Не удалось удалить сервер");
         }
         return "redirect:/";
+    }
+
+    @GetMapping("/servers/{id}/mods/search")
+    String searchMods(
+            @PathVariable String id,
+            @RequestParam(defaultValue = "") String query,
+            Model model) {
+        var results = List.<ModSearchResult>of();
+        try {
+            var server = serverService.get(id);
+            if (!query.isBlank()) {
+                results = modrinthClient.search(query, server.minecraft(), server.loader().type());
+            }
+        } catch (RuntimeException e) {
+            model.addAttribute("searchError",
+                    e instanceof ServerNotFoundException ? "Сервер не найден" : e.getMessage());
+        }
+
+        model.addAttribute("serverId", id);
+        model.addAttribute("searchQuery", query);
+        model.addAttribute("searchResults", results);
+        return "server-form :: mod-search-results";
     }
 
     @PostMapping("/servers/{id}/mods")

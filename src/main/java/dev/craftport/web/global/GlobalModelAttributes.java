@@ -7,6 +7,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 @ControllerAdvice
 public class GlobalModelAttributes {
     @ModelAttribute
@@ -18,5 +20,10 @@ public class GlobalModelAttributes {
                 !(auth instanceof AnonymousAuthenticationToken)) {
             model.addAttribute("currentUser", auth.getName());
         }
+    }
+
+    @ModelAttribute
+    public void addCurrentPathToModel(Model model, HttpServletRequest request) {
+        model.addAttribute("currentPath", request.getRequestURI());
     }
 }

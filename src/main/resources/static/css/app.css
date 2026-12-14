@@ -169,8 +169,17 @@ a {
 }
 
 .cp-content {
-    max-width: 1800px;
+    width: 100%;
+    max-width: none;
     padding: 60px 64px 84px;
+}
+
+.cp-panel {
+    width: 100%;
+}
+
+.cp-card {
+    width: 100%;
 }
 
 .cp-page-head {
@@ -772,11 +781,19 @@ a {
 
 .cp-mod-search-form {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 14px;
 }
 
 .cp-mod-search-form .cp-input {
     flex: 1;
+}
+
+.cp-search-state {
+    color: var(--cp-muted);
+    font-family: var(--cp-mono);
+    font-size: 15px;
+    white-space: nowrap;
 }
 
 .cp-search-results {

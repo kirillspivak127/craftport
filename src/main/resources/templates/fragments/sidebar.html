@@ -9,7 +9,12 @@
 
     <div class="cp-sidebar-label">Управление</div>
     <nav class="cp-sidebar-nav">
-        <a class="cp-sidebar-link active" th:href="@{/}">Серверы</a>
+        <a class="cp-sidebar-link"
+            th:classappend="${currentPath == '/' or (currentPath.startsWith('/servers') and currentPath != '/servers/new')} ? 'active'"
+            th:href="@{/}">Серверы</a>
+        <a class="cp-sidebar-link"
+            th:classappend="${currentPath == '/servers/new'} ? 'active'"
+            th:href="@{/servers/new}">Добавить сервер</a>
     </nav>
 
     <div class="cp-sidebar-user">

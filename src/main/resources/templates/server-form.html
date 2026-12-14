@@ -162,43 +162,53 @@
                 </div>
 
                 <div th:if="${form.loaderType != 'VANILLA'}" class="cp-mod-search">
-                    <form method="get" th:action="@{/servers/{id}/edit(id=${serverId})}" class="cp-mod-search-form">
-                        <input class="cp-input" type="text" name="query" th:value="${searchQuery}"
-                            placeholder="Найти мод в Modrinth">
-                        <button type="submit" class="btn btn-cp btn-cp-primary">Найти</button>
-                    </form>
+                    <div class="cp-mod-search-form">
+                        <input class="cp-input" id="mod-search-input" type="text" name="query"
+                            th:value="${searchQuery}" placeholder="Начни вводить название мода"
+                            autocomplete="off"
+                            th:attr="hx-get=@{/servers/{id}/mods/search(id=${serverId})}"
+                            hx-trigger="input changed delay:400ms"
+                            hx-target="#mod-search-results" hx-swap="outerHTML"
+                            hx-include="this" hx-sync="this:replace"
+                            hx-indicator="#mod-search-indicator">
+                        <span id="mod-search-indicator" class="cp-search-state htmx-indicator">Ищем...</span>
+                    </div>
                     <p class="cp-field-help">
                         Поиск учитывает Minecraft <span th:text="${form.minecraft}">1.21.1</span>
                         и загрузчик <span th:text="${#strings.toLowerCase(form.loaderType)}">fabric</span>.
                     </p>
                 </div>
 
-                <div th:if="${searchResults != null and !#lists.isEmpty(searchResults)}" class="cp-search-results">
-                    <div th:each="result : ${searchResults}" class="cp-search-row">
-                        <div>
-                            <div class="cp-mod-title">
-                                <span th:text="${result.title}">Sodium</span>
-                                <span class="cp-mod-slug" th:text="${result.slug}">sodium</span>
-                            </div>
-                            <p class="cp-mod-desc" th:text="${result.description}">Описание</p>
-                            <div class="cp-mod-meta">
-                                <span class="cp-mod-side"
-                                    th:classappend="${'cp-mod-side-' + #strings.toLowerCase(result.side.name())}"
-                                    th:text="${result.side.label()}">Клиент</span>
-                            </div>
-                        </div>
-                        <form th:action="@{/servers/{id}/mods(id=${serverId})}" method="post">
-                            <input type="hidden" name="slug" th:value="${result.slug}">
-                            <input type="hidden" name="query" th:value="${searchQuery}">
-                            <button type="submit" class="btn btn-cp btn-cp-ghost btn-sm"
-                                th:text="${result.side.name() == 'CLIENT' ? 'В клиентские' : 'Установить'}">Установить</button>
-                        </form>
-                    </div>
-                </div>
+                <div id="mod-search-results" th:fragment="mod-search-results">
+                    <div th:if="${searchError}" class="cp-notice cp-notice-error" th:text="${searchError}"></div>
 
-                <div th:if="${searchResults != null and #lists.isEmpty(searchResults) and !searchQuery.isBlank()}"
-                    class="cp-mods-empty">
-                    Ничего не найдено для Minecraft <span th:text="${form.minecraft}">1.21.1</span>.
+                    <div th:if="${searchResults != null and !#lists.isEmpty(searchResults)}" class="cp-search-results">
+                        <div th:each="result : ${searchResults}" class="cp-search-row">
+                            <div>
+                                <div class="cp-mod-title">
+                                    <span th:text="${result.title}">Sodium</span>
+                                    <span class="cp-mod-slug" th:text="${result.slug}">sodium</span>
+                                </div>
+                                <p class="cp-mod-desc" th:text="${result.description}">Описание</p>
+                                <div class="cp-mod-meta">
+                                    <span class="cp-mod-side"
+                                        th:classappend="${'cp-mod-side-' + #strings.toLowerCase(result.side.name())}"
+                                        th:text="${result.side.label()}">Клиент</span>
+                                </div>
+                            </div>
+                            <form th:action="@{/servers/{id}/mods(id=${serverId})}" method="post">
+                                <input type="hidden" name="slug" th:value="${result.slug}">
+                                <input type="hidden" name="query" th:value="${searchQuery}">
+                                <button type="submit" class="btn btn-cp btn-cp-ghost btn-sm"
+                                    th:text="${result.side.name() == 'CLIENT' ? 'В клиентские' : 'Установить'}">Установить</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div th:if="${searchResults != null and #lists.isEmpty(searchResults) and !searchQuery.isBlank()}"
+                        class="cp-mods-empty">
+                        Ничего не найдено для этой версии Minecraft.
+                    </div>
                 </div>
             </section>
 

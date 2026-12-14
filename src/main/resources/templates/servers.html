@@ -14,10 +14,6 @@
                     <h1 class="cp-page-title">Серверы</h1>
                     <p class="cp-page-subtitle">Minecraft-серверы на одном экране</p>
                 </div>
-                <div class="cp-head-actions">
-                    <a th:href="@{/servers/new}" class="btn btn-cp btn-cp-primary">Добавить сервер</a>
-                    <a th:href="@{/}" class="btn btn-cp btn-cp-ghost">Обновить</a>
-                </div>
             </header>
 
             <div id="flash" class="cp-flash">
@@ -25,6 +21,8 @@
                 <div th:if="${error}" class="cp-notice cp-notice-error" th:text="${error}"></div>
             </div>
 
+            <div id="servers-panel" th:fragment="servers-panel" class="cp-panel"
+                hx-get="/servers/panel" hx-trigger="every 5s" hx-swap="outerHTML">
             <div th:if="${!#lists.isEmpty(servers)}" class="cp-card">
                 <div class="table-responsive">
                     <table class="table cp-table align-middle">
@@ -106,6 +104,7 @@
                 <h2>Серверов пока нет</h2>
                 <p>Создай первый Minecraft-сервер, чтобы управлять им из панели.</p>
                 <a th:href="@{/servers/new}" class="btn btn-cp btn-cp-primary">Создать сервер</a>
+            </div>
             </div>
         </main>
     </div>
