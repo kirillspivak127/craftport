@@ -1,6 +1,9 @@
 spring:
   application:
     name: craftport
+  threads:
+    virtual:
+      enabled: true
   config:
     import: optional:file:deploy/.env[.properties]
   datasource:

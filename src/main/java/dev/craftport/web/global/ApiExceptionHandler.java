@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import dev.craftport.app.DeploymentInProgressException;
 import dev.craftport.app.ServerNotFoundException;
 import dev.craftport.runtime.DockerException;
-import dev.craftport.store.ServerConfigException;
 
 @RestControllerAdvice(basePackages = "dev.craftport.web.api")
 public class ApiExceptionHandler {
@@ -20,20 +19,6 @@ public class ApiExceptionHandler {
     public ProblemDetail handleServerNotFound(ServerNotFoundException e) {
         var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
         problemDetail.setTitle("Server not found");
-
-        return problemDetail;
-    }
-
-    @ExceptionHandler(ServerConfigException.class)
-    public ProblemDetail handleServerConfigException(ServerConfigException e) {
-        log.error("server configuration error", e);
-
-        var detailMessage = e.serverId() != null && !e.serverId().isBlank()
-                ? "Configuration for server '%s' is invalid".formatted(e.serverId())
-                : "Server configuration is invalid";
-
-        var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, detailMessage);
-        problemDetail.setTitle("Server configuration error");
 
         return problemDetail;
     }

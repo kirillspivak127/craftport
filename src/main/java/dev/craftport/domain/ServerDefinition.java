@@ -59,5 +59,9 @@ public record ServerDefinition(String id, String name, String host, int port, St
                 throw new IllegalArgumentException("duplicate mod slug: " + mod.slug());
             }
         }
+
+        if (loader.type() == LoaderType.VANILLA && !mods.isEmpty()) {
+            throw new IllegalArgumentException("vanilla server cannot have mods: " + id);
+        }
     }
 }

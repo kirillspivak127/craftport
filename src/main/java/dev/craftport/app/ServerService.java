@@ -22,4 +22,23 @@ public class ServerService {
     public ServerDefinition get(String id) {
         return serverRepository.find(id).orElseThrow(() -> new ServerNotFoundException(id));
     }
+
+    public boolean exists(String id) {
+        return serverRepository.find(id).isPresent();
+    }
+
+    public void create(ServerDefinition server) {
+        serverRepository.save(server);
+    }
+
+    public void update(ServerDefinition server) {
+        serverRepository.save(server);
+    }
+
+    public void delete(String id) {
+        if (!exists(id)) {
+            throw new ServerNotFoundException(id);
+        }
+        serverRepository.delete(id);
+    }
 }

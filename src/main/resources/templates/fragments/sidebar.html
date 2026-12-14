@@ -1,0 +1,22 @@
+<aside class="cp-sidebar" th:fragment="sidebar" xmlns:th="http://www.thymeleaf.org">
+    <a class="cp-brand" th:href="@{/}">
+        <span class="cp-logo">C</span>
+        <span class="cp-brand-text">
+            Craftport
+            <small>server panel</small>
+        </span>
+    </a>
+
+    <div class="cp-sidebar-label">Управление</div>
+    <nav class="cp-sidebar-nav">
+        <a class="cp-sidebar-link active" th:href="@{/}">Серверы</a>
+    </nav>
+
+    <div class="cp-sidebar-user">
+        <div class="cp-sidebar-caption">Администратор</div>
+        <div class="cp-sidebar-username" th:text="${currentUser}"></div>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="cp-sidebar-link cp-logout">Выйти</button>
+        </form>
+    </div>
+</aside>

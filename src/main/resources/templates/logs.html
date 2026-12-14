@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Craftport — логи')}"></head>
+
+<body>
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="cp-main">
+        <main class="cp-content">
+            <div class="cp-breadcrumb">
+                <a th:href="@{/}">Серверы</a>
+                <span>/</span>
+                <span class="cp-mono" th:text="${server.id}"></span>
+            </div>
+
+            <div id="flash" class="cp-flash"></div>
+
+            <header class="cp-page-head">
+                <div>
+                    <div class="cp-title-row">
+                        <h1 class="cp-page-title" th:text="${server.name}">Сервер</h1>
+                        <span class="status-badge"
+                            th:classappend="${status.name() == 'RUNNING' ? 'status-running' : (status.name() == 'UNKNOWN' ? 'status-unknown' : 'status-stopped')}"
+                            th:text="${status.name() == 'RUNNING' ? 'Работает' : (status.name() == 'EXITED' ? 'Остановлен' : (status.name() == 'NOT_FOUND' ? 'Не развёрнут' : 'Неизвестно'))}"></span>
+                    </div>
+                    <div class="cp-id cp-id-line" th:text="${server.id}"></div>
+                </div>
+                <a th:href="@{/}" class="btn btn-cp btn-cp-ghost">Назад</a>
+            </header>
+
+            <div th:if="${hasContainer}" class="cp-terminal"
+                th:attr="data-logs-url=@{/servers/{id}/logs/content(id=${server.id})}">
+                <div class="cp-terminal-head">
+                    <span class="cp-terminal-title">Логи сервера</span>
+                    <span class="cp-mono" th:text="${server.id}"></span>
+                    <span class="cp-live">LIVE</span>
+                </div>
+                <pre id="logs-body" class="cp-terminal-body"
+                    th:text="${logs.isEmpty() ? 'Ожидание логов...' : logs}"></pre>
+            </div>
+
+            <p th:if="${hasContainer}" class="cp-terminal-note">Обновляется автоматически каждые 2 секунды</p>
+
+            <div th:unless="${hasContainer}" class="cp-unavailable">
+                <div>
+                    <h2>Логи недоступны</h2>
+                    <p>Сервер не запущен или контейнер не найден.</p>
+                </div>
+                <form th:action="@{/servers/{id}/deploy(id=${server.id})}" method="post"
+                    th:attr="hx-post=@{/servers/{id}/deploy(id=${server.id})}"
+                    hx-target="#flash" hx-swap="innerHTML"
+                    hx-disabled-elt="find button" hx-indicator="find button">
+                    <button type="submit" class="btn btn-cp btn-cp-primary">
+                        Развернуть
+                        <span class="cp-spinner htmx-indicator" aria-hidden="true"></span>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script th:if="${hasContainer}">
+        (() => {
+            const terminal = document.querySelector(".cp-terminal");
+            const body = document.getElementById("logs-body");
+            const url = terminal.dataset.logsUrl;
+            let timer;
+
+            async function load() {
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error();
+                    }
+                    const text = await response.text();
+                    body.textContent = text || "Ожидание логов...";
+                    body.scrollTop = body.scrollHeight;
+                } catch (e) {
+                    window.clearInterval(timer);
+                    body.textContent += "\n[поток логов остановлен]\n";
+                    body.scrollTop = body.scrollHeight;
+                }
+            }
+
+            load();
+            timer = window.setInterval(load, 2000);
+            window.addEventListener("beforeunload", () => window.clearInterval(timer));
+        })();
+    </script>
+</body>
+</html>

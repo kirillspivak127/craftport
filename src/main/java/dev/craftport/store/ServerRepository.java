@@ -1,68 +1,94 @@
 package dev.craftport.store;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Stream;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
+import dev.craftport.domain.Loader;
+import dev.craftport.domain.ModEntry;
 import dev.craftport.domain.ServerDefinition;
-import tools.jackson.core.JacksonException;
-import tools.jackson.dataformat.yaml.YAMLMapper;
+import dev.craftport.store.jpa.ModEntity;
+import dev.craftport.store.jpa.ServerEntity;
+import dev.craftport.store.jpa.ServerJpaRepository;
 
 @Repository
 public class ServerRepository {
-    private final Path dataRoot;
-    private final YAMLMapper mapper;
+    private final ServerJpaRepository jpa;
 
-    public ServerRepository(Path dataRoot, YAMLMapper mapper) {
-        this.dataRoot = dataRoot;
-        this.mapper = mapper;
+    public ServerRepository(ServerJpaRepository jpa) {
+        this.jpa = jpa;
     }
 
+    @Transactional(readOnly = true)
     public Optional<ServerDefinition> find(String id) {
-        Path file = dataRoot.resolve(id).resolve("server.yaml");
-        if (!Files.exists(file))
-            return Optional.empty();
-
-        try {
-            ServerDefinition def = mapper.readValue(file.toFile(), ServerDefinition.class);
-            return Optional.of(def);
-        } catch (JacksonException | IllegalArgumentException e) {
-            throw new ServerConfigException(id, "cannot read " + file + ": " + e.getMessage(), e);
-        }
+        return jpa.findById(id).map(this::toDomain);
     }
 
+    @Transactional(readOnly = true)
     public List<ServerDefinition> findAll() {
-        if (!Files.exists(dataRoot))
-            return List.of();
-
-        try (Stream<Path> stream = Files.list(dataRoot)) {
-            return stream.filter(Files::isDirectory)
-                    .map(dir -> find(dir.getFileName().toString()))
-                    .flatMap(Optional::stream)
-                    .sorted(Comparator.comparing(ServerDefinition::id))
-                    .toList();
-
-        } catch (IOException e) {
-            throw new ServerConfigException(null, "cannot list " + dataRoot + ": " + e.getMessage(), e);
-        }
+        return jpa.findAll(Sort.by("id")).stream()
+                .map(this::toDomain)
+                .toList();
     }
 
+    @Transactional
     public void save(ServerDefinition server) {
-        Path dir = dataRoot.resolve(server.id());
-        Path file = dir.resolve("server.yaml");
-        try {
-            Files.createDirectories(dir);
+        var entity = jpa.findById(server.id())
+                .orElseGet(() -> new ServerEntity(server.id()));
 
-            mapper.writeValue(file.toFile(), server);
-        } catch (IOException | JacksonException e) {
-            throw new ServerConfigException(server.id(),
-                    "cannot save server '" + server.id() + "' to " + file + ": " + e.getMessage(), e);
+        entity.setName(server.name());
+        entity.setHost(server.host());
+        entity.setPort(server.port());
+        entity.setMinecraft(server.minecraft());
+        entity.setLoaderType(server.loader().type());
+        entity.setLoaderVersion(server.loader().version());
+        entity.setMemory(server.memory());
+        entity.setMotd(server.motd());
+        entity.setMaxPlayers(server.maxPlayers());
+        entity.setWhitelist(new ArrayList<>(server.whitelist()));
+        entity.setOps(new ArrayList<>(server.ops()));
+        entity.setServerProperties(new LinkedHashMap<>(server.serverProperties()));
+
+        entity.getMods().clear();
+        jpa.flush();
+
+        for (var mod : server.mods()) {
+            var modEntity = new ModEntity();
+            modEntity.setServer(entity);
+            modEntity.setSlug(mod.slug());
+            modEntity.setSide(mod.side());
+            modEntity.setVersion(mod.version());
+            entity.getMods().add(modEntity);
         }
+
+        jpa.save(entity);
+    }
+
+    @Transactional
+    public void delete(String id) {
+        jpa.deleteById(id);
+    }
+
+    @Transactional(readOnly = true)
+    public long count() {
+        return jpa.count();
+    }
+
+    private ServerDefinition toDomain(ServerEntity e) {
+        var loader = new Loader(e.getLoaderType(), e.getLoaderVersion());
+        var mods = e.getMods().stream()
+                .map(m -> new ModEntry(m.getSlug(), m.getSide(), m.getVersion()))
+                .toList();
+
+        return new ServerDefinition(
+                e.getId(), e.getName(), e.getHost(), e.getPort(),
+                e.getMinecraft(), loader, e.getMemory(), e.getMotd(),
+                e.getMaxPlayers(), e.getWhitelist(), e.getOps(), mods,
+                e.getServerProperties());
     }
 }

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Craftport — сервер')}"></head>
+
+<body>
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="cp-main">
+        <main class="cp-content">
+            <div class="cp-breadcrumb">
+                <a th:href="@{/}">Серверы</a>
+                <span>/</span>
+                <span th:text="${pageTitle}">Сервер</span>
+            </div>
+
+            <header class="cp-page-head">
+                <div>
+                    <div class="cp-kicker" th:text="${kicker}">Создание</div>
+                    <h1 class="cp-page-title" th:text="${pageTitle}">Новый сервер</h1>
+                    <p class="cp-page-subtitle" th:text="${subtitle}">Параметры сервера</p>
+                </div>
+                <a th:href="@{/}" class="btn btn-cp btn-cp-ghost">Назад</a>
+            </header>
+
+            <div th:if="${message}" class="cp-notice cp-notice-success" th:text="${message}"></div>
+            <div th:if="${error}" class="cp-notice cp-notice-error" th:text="${error}"></div>
+
+            <form th:action="${formAction}" method="post" class="cp-form-card">
+                <div class="cp-form-grid">
+                    <div class="cp-field">
+                        <label for="id">ID</label>
+                        <input class="cp-input" id="id" name="id" type="text" th:value="${form.id}"
+                            placeholder="например, friends" pattern="[a-z0-9-]{1,32}" maxlength="32"
+                            autocomplete="off" th:readonly="${editing}" required>
+                        <p class="cp-field-help" th:if="${!editing}">Строчные латинские буквы, цифры и дефис. До 32 символов.</p>
+                        <p class="cp-field-help" th:if="${editing}">ID нельзя изменить после создания.</p>
+                    </div>
+
+                    <div class="cp-field">
+                        <label for="name">Название</label>
+                        <input class="cp-input" id="name" name="name" type="text" th:value="${form.name}"
+                            placeholder="Сервер для друзей" required>
+                    </div>
+
+                    <div class="cp-field">
+                        <label for="host">Хост</label>
+                        <input class="cp-input" id="host" name="host" type="text" th:value="${form.host}"
+                            placeholder="main" required>
+                        <p class="cp-field-help">Идентификатор хоста, на котором размещается сервер.</p>
+                    </div>
+
+                    <div class="cp-field">
+                        <label for="port">Порт</label>
+                        <input class="cp-input" id="port" name="port" type="number" th:value="${form.port}"
+                            min="1" max="65535" required>
+                    </div>
+
+                    <div class="cp-field">
+                        <label for="minecraft">Версия Minecraft</label>
+                        <input class="cp-input" id="minecraft" name="minecraft" type="text"
+                            th:value="${form.minecraft}" placeholder="1.21.1" required>
+                        <p class="cp-field-help">Поддерживаются версии от 1.10 до актуальных 26.*</p>
+                    </div>
+
+                    <div class="cp-field">
+                        <label for="maxPlayers">Максимум игроков</label>
+                        <input class="cp-input" id="maxPlayers" name="maxPlayers" type="number"
+                            th:value="${form.maxPlayers}" min="1" required>
+                    </div>
+
+                    <div class="cp-field">
+                        <label for="loaderType">Загрузчик</label>
+                        <select class="cp-select" id="loaderType" name="loaderType">
+                            <option value="FABRIC" th:selected="${form.loaderType == 'FABRIC'}">Fabric</option>
+                            <option value="FORGE" th:selected="${form.loaderType == 'FORGE'}">Forge</option>
+                            <option value="NEOFORGE" th:selected="${form.loaderType == 'NEOFORGE'}">NeoForge</option>
+                            <option value="VANILLA" th:selected="${form.loaderType == 'VANILLA'}">Vanilla</option>
+                        </select>
+                    </div>
+
+                    <div class="cp-field">
+                        <label for="loaderVersion">Версия загрузчика</label>
+                        <input class="cp-input" id="loaderVersion" name="loaderVersion" type="text"
+                            th:value="${form.loaderVersion}" placeholder="последняя">
+                        <p class="cp-field-help">Можно оставить пустым.</p>
+                    </div>
+
+                    <div class="cp-field">
+                        <label for="memory">Память</label>
+                        <input class="cp-input" id="memory" name="memory" type="text" th:value="${form.memory}"
+                            placeholder="2G" required>
+                        <p class="cp-field-help">Например, 2G или 4096M.</p>
+                    </div>
+
+                    <div class="cp-field">
+                        <label for="motd">MOTD</label>
+                        <input class="cp-input" id="motd" name="motd" type="text" th:value="${form.motd}"
+                            placeholder="Добро пожаловать!">
+                    </div>
+
+                    <div class="cp-field cp-field-full">
+                        <label for="whitelist">Whitelist</label>
+                        <textarea class="cp-textarea" id="whitelist" name="whitelist"
+                            placeholder="Notch&#10;Herobrine" th:text="${form.whitelist}"></textarea>
+                        <p class="cp-field-help">Ники игроков: по одному на строке или через запятую.</p>
+                    </div>
+
+                    <div class="cp-field cp-field-full">
+                        <label for="ops">Операторы</label>
+                        <textarea class="cp-textarea" id="ops" name="ops"
+                            placeholder="Notch&#10;Herobrine" th:text="${form.ops}"></textarea>
+                        <p class="cp-field-help">Ники операторов: по одному на строке или через запятую.</p>
+                    </div>
+                </div>
+
+                <div class="cp-form-actions">
+                    <button type="submit" class="btn btn-cp btn-cp-primary" th:text="${submitLabel}">Сохранить</button>
+                    <a th:href="@{/}" class="btn btn-cp btn-cp-ghost">Отмена</a>
+                </div>
+            </form>
+
+            <section th:if="${editing}" class="cp-mods-card">
+                <div class="cp-section-head">
+                    <div>
+                        <div class="cp-kicker">Моды</div>
+                        <h2>Установленные моды</h2>
+                    </div>
+                    <span class="cp-section-meta"
+                        th:text="${#lists.size(mods)} + ' шт.'">0 шт.</span>
+                </div>
+
+                <div th:if="${#lists.isEmpty(mods)}" class="cp-mods-empty">
+                    Модов пока нет. Найди мод в Modrinth и добавь его к серверу.
+                </div>
+
+                <div th:unless="${#lists.isEmpty(mods)}" class="cp-mod-list">
+                    <div th:each="item : ${mods}" class="cp-mod-row">
+                        <div>
+                            <div class="cp-mod-title" th:text="${item.slug}">sodium</div>
+                            <div class="cp-mod-meta">
+                                <span class="cp-mod-side"
+                                    th:classappend="${'cp-mod-side-' + #strings.toLowerCase(item.side.name())}"
+                                    th:text="${item.side.label()}">Клиент</span>
+                                <span class="cp-mod-version"
+                                    th:if="${item.version != null and !item.version.isBlank()}"
+                                    th:text="${item.version}"></span>
+                            </div>
+                            <p class="cp-mod-note"
+                                th:text="${item.side.name() == 'CLIENT' ? 'Клиентский мод: на сервер не устанавливается.' : (item.side.name() == 'SERVER' ? 'Устанавливается на сервер.' : 'Устанавливается на сервер и учитывается в mrpack.')}">
+                                Описание</p>
+                        </div>
+                        <form th:action="@{/servers/{id}/mods/{slug}/delete(id=${serverId}, slug=${item.slug})}"
+                            method="post">
+                            <button type="submit" class="btn btn-cp btn-cp-danger btn-sm">Убрать</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div th:if="${form.loaderType == 'VANILLA'}" class="cp-mods-empty">
+                    Для Vanilla-сервера моды не поддерживаются.
+                </div>
+
+                <div th:if="${form.loaderType != 'VANILLA'}" class="cp-mod-search">
+                    <form method="get" th:action="@{/servers/{id}/edit(id=${serverId})}" class="cp-mod-search-form">
+                        <input class="cp-input" type="text" name="query" th:value="${searchQuery}"
+                            placeholder="Найти мод в Modrinth">
+                        <button type="submit" class="btn btn-cp btn-cp-primary">Найти</button>
+                    </form>
+                    <p class="cp-field-help">
+                        Поиск учитывает Minecraft <span th:text="${form.minecraft}">1.21.1</span>
+                        и загрузчик <span th:text="${#strings.toLowerCase(form.loaderType)}">fabric</span>.
+                    </p>
+                </div>
+
+                <div th:if="${searchResults != null and !#lists.isEmpty(searchResults)}" class="cp-search-results">
+                    <div th:each="result : ${searchResults}" class="cp-search-row">
+                        <div>
+                            <div class="cp-mod-title">
+                                <span th:text="${result.title}">Sodium</span>
+                                <span class="cp-mod-slug" th:text="${result.slug}">sodium</span>
+                            </div>
+                            <p class="cp-mod-desc" th:text="${result.description}">Описание</p>
+                            <div class="cp-mod-meta">
+                                <span class="cp-mod-side"
+                                    th:classappend="${'cp-mod-side-' + #strings.toLowerCase(result.side.name())}"
+                                    th:text="${result.side.label()}">Клиент</span>
+                            </div>
+                        </div>
+                        <form th:action="@{/servers/{id}/mods(id=${serverId})}" method="post">
+                            <input type="hidden" name="slug" th:value="${result.slug}">
+                            <input type="hidden" name="query" th:value="${searchQuery}">
+                            <button type="submit" class="btn btn-cp btn-cp-ghost btn-sm"
+                                th:text="${result.side.name() == 'CLIENT' ? 'В клиентские' : 'Установить'}">Установить</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div th:if="${searchResults != null and #lists.isEmpty(searchResults) and !searchQuery.isBlank()}"
+                    class="cp-mods-empty">
+                    Ничего не найдено для Minecraft <span th:text="${form.minecraft}">1.21.1</span>.
+                </div>
+            </section>
+
+            <form th:if="${editing}" th:action="@{/servers/{id}/delete(id=${serverId})}" method="post"
+                class="cp-delete-card"
+                onsubmit="return confirm('Удалить сервер из панели? Файлы мира на диске останутся.')">
+                <div>
+                    <div class="cp-kicker">Удаление</div>
+                    <h2>Удалить сервер</h2>
+                    <p>Запись сервера будет удалена из панели. Файлы мира и артефакты останутся на диске.</p>
+                </div>
+                <button type="submit" class="btn btn-cp btn-cp-danger">Удалить сервер</button>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

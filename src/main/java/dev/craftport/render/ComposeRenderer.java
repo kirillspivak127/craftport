@@ -1,5 +1,6 @@
 package dev.craftport.render;
 
+import dev.craftport.domain.ModSide;
 import dev.craftport.domain.ServerDefinition;
 
 public final class ComposeRenderer {
@@ -13,6 +14,18 @@ public final class ComposeRenderer {
 		}
 		if (!server.ops().isEmpty()) {
 			extraEnv.append("\n      OPS: \"%s\"".formatted(String.join(",", server.ops())));
+		}
+
+		var serverMods = server.mods().stream()
+				.filter(mod -> mod.side() == ModSide.SERVER || mod.side() == ModSide.BOTH)
+				.map(mod -> mod.version() == null || mod.version().isBlank()
+						? mod.slug()
+						: mod.slug() + ":" + mod.version())
+				.sorted()
+				.toList();
+		if (!serverMods.isEmpty()) {
+			extraEnv.append("\n      MODRINTH_PROJECTS: \"%s\"".formatted(String.join(",", serverMods)));
+			extraEnv.append("\n      MODRINTH_DOWNLOAD_DEPENDENCIES: \"required\"");
 		}
 
 		var loaderVersion = server.loader().version();
