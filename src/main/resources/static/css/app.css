@@ -26,7 +26,7 @@ body {
     background: var(--cp-bg);
     color: var(--cp-text);
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 22px;
+    font-size: 16px;
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
 }
@@ -38,8 +38,8 @@ a {
 .cp-sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 330px;
-    padding: 36px 0;
+    width: 260px;
+    padding: 26px 0;
     background: var(--cp-sidebar);
     border-right: 1px solid #1f2923;
     display: flex;
@@ -50,47 +50,47 @@ a {
 .cp-brand {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 0 28px 42px;
+    gap: 12px;
+    padding: 0 20px 28px;
     color: #ffffff;
     text-decoration: none;
 }
 
 .cp-logo {
-    width: 54px;
-    height: 54px;
+    width: 42px;
+    height: 42px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     background: var(--cp-accent);
     color: #ffffff;
-    font-size: 28px;
+    font-size: 21px;
     font-weight: 750;
 }
 
 .cp-brand-text {
-    font-size: 28px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.03em;
 }
 
 .cp-brand-text small {
     display: block;
-    margin-top: 3px;
+    margin-top: 2px;
     color: var(--cp-sidebar-muted);
     font-family: var(--cp-mono);
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 500;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
 .cp-sidebar-label {
-    padding: 0 28px 14px;
+    padding: 0 20px 10px;
     color: #7d8d83;
     font-family: var(--cp-mono);
-    font-size: 13px;
-    letter-spacing: 0.16em;
+    font-size: 10px;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
 }
 
@@ -101,10 +101,10 @@ a {
 
 .cp-sidebar-link {
     display: block;
-    padding: 17px 28px;
-    border-left: 4px solid transparent;
+    padding: 12px 20px;
+    border-left: 3px solid transparent;
     color: var(--cp-sidebar-muted);
-    font-size: 20px;
+    font-size: 15px;
     font-weight: 600;
     text-decoration: none;
     transition: color 0.15s ease, background 0.15s ease;
@@ -122,23 +122,23 @@ a {
 
 .cp-sidebar-user {
     margin-top: auto;
-    padding: 28px;
+    padding: 20px;
     border-top: 1px solid #1f2923;
 }
 
 .cp-sidebar-caption {
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     color: #7d8d83;
     font-family: var(--cp-mono);
-    font-size: 12px;
-    letter-spacing: 0.14em;
+    font-size: 10px;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
 }
 
 .cp-sidebar-username {
-    margin-bottom: 18px;
+    margin-bottom: 12px;
     color: #ffffff;
-    font-size: 19px;
+    font-size: 14px;
     font-weight: 600;
     overflow-wrap: anywhere;
 }
@@ -154,7 +154,7 @@ a {
     background: none;
     color: var(--cp-sidebar-muted);
     font-family: inherit;
-    font-size: 17px;
+    font-size: 13px;
     text-align: left;
     cursor: pointer;
 }
@@ -165,13 +165,13 @@ a {
 
 .cp-main {
     min-height: 100vh;
-    margin-left: 330px;
+    margin-left: 260px;
 }
 
 .cp-content {
     width: 100%;
     max-width: none;
-    padding: 60px 64px 84px;
+    padding: 36px 40px 56px;
 }
 
 .cp-panel {
@@ -187,69 +187,69 @@ a {
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 28px;
-    margin-bottom: 38px;
-    padding-bottom: 32px;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
     border-bottom: 1px solid var(--cp-border);
 }
 
 .cp-head-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px;
 }
 
 .cp-kicker {
-    margin-bottom: 14px;
+    margin-bottom: 8px;
     color: var(--cp-accent);
     font-family: var(--cp-mono);
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
 .cp-page-title {
     margin: 0;
     color: var(--cp-ink);
-    font-size: clamp(52px, 5vw, 76px);
+    font-size: clamp(34px, 3.4vw, 46px);
     font-weight: 750;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
+    letter-spacing: -0.035em;
+    line-height: 1;
 }
 
 .cp-page-subtitle {
-    margin: 16px 0 0;
+    margin: 8px 0 0;
     color: var(--cp-muted);
-    font-size: 21px;
+    font-size: 15px;
 }
 
 .cp-card {
     background: var(--cp-surface);
     border: 1px solid var(--cp-border);
-    border-top: 4px solid var(--cp-ink);
+    border-top: 3px solid var(--cp-ink);
 }
 
 .cp-table {
     margin: 0;
-    font-size: 21px;
+    font-size: 15px;
 }
 
 .cp-table thead th {
-    padding: 20px;
+    padding: 12px 14px;
     background: #f8f8f5;
     border-bottom: 1px solid var(--cp-border);
     color: var(--cp-muted);
     font-family: var(--cp-mono);
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     white-space: nowrap;
 }
 
 .cp-table tbody td {
-    padding: 26px 20px;
+    padding: 14px;
     border-color: var(--cp-border);
     vertical-align: middle;
 }
@@ -264,65 +264,65 @@ a {
 
 .cp-name {
     color: var(--cp-ink);
-    font-size: 25px;
+    font-size: 17px;
     font-weight: 650;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
 }
 
 .cp-id {
-    margin-top: 4px;
+    margin-top: 3px;
     color: var(--cp-muted);
     font-family: var(--cp-mono);
-    font-size: 17px;
+    font-size: 12px;
 }
 
 .cp-mono {
     color: var(--cp-text);
     font-family: var(--cp-mono);
-    font-size: 20px;
+    font-size: 14px;
 }
 
 .cp-version {
     font-family: var(--cp-mono);
-    font-size: 20px;
+    font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
 }
 
 .cp-cell-main {
     color: var(--cp-text);
-    font-size: 20px;
+    font-size: 15px;
     font-weight: 550;
 }
 
 .cp-cell-sub {
-    margin-top: 4px;
+    margin-top: 3px;
     color: var(--cp-muted);
-    font-size: 16px;
+    font-size: 12px;
 }
 
 .cp-loader {
     display: inline-block;
-    padding: 5px 10px;
+    padding: 3px 6px;
     border: 1px solid var(--cp-border-strong);
     font-family: var(--cp-mono);
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
 }
 
 .cp-loader-version {
-    margin-left: 8px;
+    margin-left: 6px;
     color: var(--cp-muted);
     font-family: var(--cp-mono);
-    font-size: 15px;
+    font-size: 12px;
 }
 
 .status-badge {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 18px;
+    gap: 7px;
+    font-size: 13px;
     font-weight: 650;
     letter-spacing: 0.01em;
     white-space: nowrap;
@@ -330,8 +330,8 @@ a {
 
 .status-badge::before {
     content: "";
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     background: currentColor;
 }
 
@@ -349,16 +349,16 @@ a {
 
 .btn-cp {
     border-radius: 0;
-    padding: 0.8rem 1.35rem;
-    font-size: 18px;
+    padding: 0.55rem 0.9rem;
+    font-size: 14px;
     font-weight: 650;
     letter-spacing: 0.01em;
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-cp.btn-sm {
-    padding: 0.62rem 1.05rem;
-    font-size: 16px;
+    padding: 0.4rem 0.7rem;
+    font-size: 12.5px;
 }
 
 .btn-cp-primary {
@@ -402,7 +402,7 @@ a {
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    gap: 10px;
+    gap: 7px;
 }
 
 .cp-actions form {
@@ -410,12 +410,12 @@ a {
 }
 
 .cp-notice {
-    margin-bottom: 24px;
-    padding: 16px 18px;
+    margin-bottom: 16px;
+    padding: 11px 13px;
     border: 1px solid var(--cp-border);
-    border-left: 4px solid var(--cp-ink);
+    border-left: 3px solid var(--cp-ink);
     background: var(--cp-surface);
-    font-size: 19px;
+    font-size: 14.5px;
 }
 
 .cp-notice-success {
@@ -430,34 +430,34 @@ a {
 }
 
 .cp-empty {
-    padding: 84px 40px;
+    padding: 52px 24px;
     background: var(--cp-surface);
     border: 1px solid var(--cp-border);
-    border-top: 4px solid var(--cp-ink);
+    border-top: 3px solid var(--cp-ink);
     text-align: center;
 }
 
 .cp-empty h2 {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: var(--cp-ink);
-    font-size: 36px;
+    font-size: 24px;
     font-weight: 700;
     letter-spacing: -0.02em;
 }
 
 .cp-empty p {
-    margin: 0 0 32px;
+    margin: 0 0 24px;
     color: var(--cp-muted);
-    font-size: 20px;
+    font-size: 15px;
 }
 
 .cp-breadcrumb {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 22px;
+    gap: 8px;
+    margin-bottom: 14px;
     color: var(--cp-muted);
-    font-size: 18px;
+    font-size: 13px;
 }
 
 .cp-breadcrumb a {
@@ -471,18 +471,18 @@ a {
 
 .cp-breadcrumb .cp-mono {
     color: var(--cp-muted);
-    font-size: 18px;
+    font-size: 13px;
 }
 
 .cp-title-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 18px;
+    gap: 12px;
 }
 
 .cp-id-line {
-    margin-top: 14px;
+    margin-top: 8px;
 }
 
 .cp-terminal {
@@ -493,61 +493,61 @@ a {
 .cp-terminal-head {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 16px 20px;
+    gap: 10px;
+    padding: 10px 14px;
     background: #111914;
     border-bottom: 1px solid #1e2a23;
 }
 
 .cp-terminal-head .cp-mono {
     color: var(--cp-sidebar-muted);
-    font-size: 16px;
+    font-size: 12.5px;
 }
 
 .cp-terminal-title {
     color: #ffffff;
-    font-size: 18px;
+    font-size: 14px;
     font-weight: 600;
 }
 
 .cp-live {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 6px;
     margin-left: auto;
     color: #4ade80;
     font-family: var(--cp-mono);
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.1em;
 }
 
 .cp-live::before {
     content: "";
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     background: #4ade80;
 }
 
 .cp-terminal-body {
-    min-height: 560px;
-    height: calc(100vh - 340px);
+    min-height: 420px;
+    height: calc(100vh - 270px);
     margin: 0;
     overflow: auto;
-    padding: 28px;
+    padding: 18px;
     color: #dce5df;
     font-family: var(--cp-mono);
-    font-size: 17px;
-    line-height: 1.75;
+    font-size: 13px;
+    line-height: 1.7;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
 .cp-terminal-note {
-    margin: 16px 0 0;
+    margin: 10px 0 0;
     color: var(--cp-muted);
     font-family: var(--cp-mono);
-    font-size: 14px;
+    font-size: 11.5px;
 }
 
 .cp-unavailable {
@@ -555,16 +555,16 @@ a {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 28px;
-    padding: 38px;
+    gap: 18px;
+    padding: 24px;
     background: var(--cp-surface);
     border: 1px solid var(--cp-border);
-    border-top: 4px solid var(--cp-ink);
+    border-top: 3px solid var(--cp-ink);
 }
 
 .cp-unavailable h2 {
-    margin: 0 0 10px;
-    font-size: 28px;
+    margin: 0 0 6px;
+    font-size: 20px;
     font-weight: 700;
     letter-spacing: -0.02em;
 }
@@ -572,20 +572,20 @@ a {
 .cp-unavailable p {
     margin: 0;
     color: var(--cp-muted);
-    font-size: 19px;
+    font-size: 14px;
 }
 
 .cp-form-card {
-    padding: 40px;
+    padding: 26px;
     background: var(--cp-surface);
     border: 1px solid var(--cp-border);
-    border-top: 4px solid var(--cp-ink);
+    border-top: 3px solid var(--cp-ink);
 }
 
 .cp-form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 34px;
+    gap: 18px 22px;
 }
 
 .cp-field-full {
@@ -594,9 +594,9 @@ a {
 
 .cp-field label {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     color: var(--cp-text);
-    font-size: 18px;
+    font-size: 13px;
     font-weight: 650;
 }
 
@@ -604,12 +604,12 @@ a {
 .cp-select,
 .cp-textarea {
     width: 100%;
-    padding: 15px 16px;
+    padding: 9px 10px;
     border: 1px solid var(--cp-border-strong);
     background: #ffffff;
     color: var(--cp-text);
     font: inherit;
-    font-size: 20px;
+    font-size: 15px;
 }
 
 .cp-input[readonly] {
@@ -622,7 +622,7 @@ a {
 }
 
 .cp-textarea {
-    min-height: 140px;
+    min-height: 100px;
     resize: vertical;
     line-height: 1.5;
 }
@@ -630,32 +630,32 @@ a {
 .cp-input:focus,
 .cp-select:focus,
 .cp-textarea:focus {
-    outline: 3px solid var(--cp-accent);
+    outline: 2px solid var(--cp-accent);
     outline-offset: 0;
     border-color: var(--cp-accent);
 }
 
 .cp-field-help {
-    margin: 9px 0 0;
+    margin: 6px 0 0;
     color: var(--cp-muted);
-    font-size: 16px;
+    font-size: 12.5px;
 }
 
 .cp-form-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 34px;
-    padding-top: 28px;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 18px;
     border-top: 1px solid var(--cp-border);
 }
 
 .cp-mods-card {
-    margin-top: 34px;
-    padding: 38px;
+    margin-top: 24px;
+    padding: 26px;
     background: var(--cp-surface);
     border: 1px solid var(--cp-border);
-    border-top: 4px solid var(--cp-ink);
+    border-top: 3px solid var(--cp-ink);
 }
 
 .cp-section-head {
@@ -663,29 +663,29 @@ a {
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 18px;
-    margin-bottom: 26px;
+    gap: 12px;
+    margin-bottom: 16px;
 }
 
 .cp-section-head h2 {
     margin: 0;
     color: var(--cp-ink);
-    font-size: 32px;
+    font-size: 22px;
     font-weight: 750;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
 }
 
 .cp-section-meta {
     color: var(--cp-muted);
     font-family: var(--cp-mono);
-    font-size: 16px;
+    font-size: 12.5px;
 }
 
 .cp-mods-empty {
-    padding: 26px;
+    padding: 18px;
     border: 1px dashed var(--cp-border-strong);
     color: var(--cp-muted);
-    font-size: 19px;
+    font-size: 14px;
 }
 
 .cp-mod-list {
@@ -696,8 +696,8 @@ a {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 24px;
-    padding: 24px 0;
+    gap: 16px;
+    padding: 16px 0;
     border-bottom: 1px solid var(--cp-border);
 }
 
@@ -707,16 +707,16 @@ a {
 
 .cp-mod-title {
     color: var(--cp-ink);
-    font-size: 23px;
+    font-size: 16.5px;
     font-weight: 650;
     letter-spacing: -0.01em;
 }
 
 .cp-mod-slug {
-    margin-left: 10px;
+    margin-left: 7px;
     color: var(--cp-muted);
     font-family: var(--cp-mono);
-    font-size: 16px;
+    font-size: 12px;
     font-weight: 400;
 }
 
@@ -724,15 +724,15 @@ a {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    margin-top: 10px;
+    gap: 8px;
+    margin-top: 6px;
 }
 
 .cp-mod-side {
     display: inline-block;
-    padding: 4px 10px;
+    padding: 2px 7px;
     border: 1px solid var(--cp-border-strong);
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 650;
 }
 
@@ -757,32 +757,32 @@ a {
 .cp-mod-version {
     color: var(--cp-muted);
     font-family: var(--cp-mono);
-    font-size: 16px;
+    font-size: 12px;
 }
 
 .cp-mod-note {
-    margin: 9px 0 0;
+    margin: 6px 0 0;
     color: var(--cp-muted);
-    font-size: 17px;
+    font-size: 13px;
 }
 
 .cp-mod-desc {
-    margin: 10px 0 0;
-    max-width: 1000px;
+    margin: 6px 0 0;
+    max-width: 800px;
     color: var(--cp-text);
-    font-size: 18px;
+    font-size: 13.5px;
 }
 
 .cp-mod-search {
-    margin-top: 30px;
-    padding-top: 28px;
+    margin-top: 20px;
+    padding-top: 18px;
     border-top: 1px solid var(--cp-border);
 }
 
 .cp-mod-search-form {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
 }
 
 .cp-mod-search-form .cp-input {
@@ -792,12 +792,12 @@ a {
 .cp-search-state {
     color: var(--cp-muted);
     font-family: var(--cp-mono);
-    font-size: 15px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
 .cp-search-results {
-    margin-top: 26px;
+    margin-top: 16px;
     border-top: 1px solid var(--cp-border);
 }
 
@@ -805,8 +805,8 @@ a {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 24px;
-    padding: 22px 0;
+    gap: 16px;
+    padding: 14px 0;
     border-bottom: 1px solid var(--cp-border);
 }
 
@@ -819,27 +819,27 @@ a {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 26px;
-    margin-top: 34px;
-    padding: 34px 38px;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 22px 26px;
     background: var(--cp-surface);
     border: 1px solid #e0b6b1;
-    border-left: 5px solid #b9382f;
+    border-left: 4px solid #b9382f;
 }
 
 .cp-delete-card h2 {
-    margin: 4px 0 8px;
+    margin: 3px 0 6px;
     color: var(--cp-ink);
-    font-size: 28px;
+    font-size: 20px;
     font-weight: 750;
     letter-spacing: -0.02em;
 }
 
 .cp-delete-card p {
     margin: 0;
-    max-width: 800px;
+    max-width: 700px;
     color: var(--cp-muted);
-    font-size: 18px;
+    font-size: 13.5px;
 }
 
 .cp-login-page {
@@ -847,21 +847,21 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 32px;
+    padding: 20px;
 }
 
 .cp-login-card {
     width: 100%;
-    max-width: 540px;
-    padding: 52px;
+    max-width: 400px;
+    padding: 34px;
     background: var(--cp-surface);
     border: 1px solid var(--cp-border);
-    border-top: 4px solid var(--cp-ink);
+    border-top: 3px solid var(--cp-ink);
 }
 
 .cp-login-brand {
     padding: 0;
-    margin-bottom: 36px;
+    margin-bottom: 24px;
     color: var(--cp-ink);
 }
 
@@ -870,58 +870,58 @@ a {
 }
 
 .cp-login-title {
-    margin: 0 0 10px;
+    margin: 0 0 6px;
     color: var(--cp-ink);
-    font-size: 46px;
+    font-size: 32px;
     font-weight: 750;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
     line-height: 1;
 }
 
 .cp-login-subtitle {
-    margin: 0 0 34px;
+    margin: 0 0 22px;
     color: var(--cp-muted);
-    font-size: 20px;
+    font-size: 14px;
 }
 
 .cp-login-label {
     display: block;
-    margin-bottom: 9px;
+    margin-bottom: 6px;
     color: var(--cp-text);
-    font-size: 18px;
+    font-size: 13px;
     font-weight: 650;
 }
 
 .cp-login-input {
     width: 100%;
-    padding: 16px 17px;
+    padding: 10px 11px;
     border: 1px solid var(--cp-border-strong);
     background: #ffffff;
     color: var(--cp-text);
     font: inherit;
-    font-size: 20px;
+    font-size: 15px;
 }
 
 .cp-login-input:focus {
-    outline: 3px solid var(--cp-accent);
+    outline: 2px solid var(--cp-accent);
     outline-offset: 0;
     border-color: var(--cp-accent);
 }
 
 .cp-login-btn {
     width: 100%;
-    padding: 17px 20px;
-    font-size: 19px;
+    padding: 11px 14px;
+    font-size: 15px;
 }
 
 .cp-login-footer {
-    margin-top: 30px;
-    padding-top: 22px;
+    margin-top: 22px;
+    padding-top: 14px;
     border-top: 1px solid var(--cp-border);
     color: var(--cp-muted);
     font-family: var(--cp-mono);
-    font-size: 13px;
-    letter-spacing: 0.08em;
+    font-size: 11px;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
 }
 
@@ -945,9 +945,9 @@ a {
 
 .cp-spinner {
     display: inline-block;
-    width: 10px;
-    height: 10px;
-    margin-left: 9px;
+    width: 8px;
+    height: 8px;
+    margin-left: 7px;
     background: currentColor;
     vertical-align: middle;
     animation: cp-blink 0.75s steps(2, start) infinite;
@@ -963,10 +963,10 @@ a {
     .cp-sidebar {
         position: static;
         width: 100%;
-        padding: 20px 24px;
+        padding: 14px 18px;
         flex-direction: row;
         align-items: center;
-        gap: 22px;
+        gap: 16px;
         overflow: visible;
     }
 
@@ -975,13 +975,13 @@ a {
     }
 
     .cp-logo {
-        width: 46px;
-        height: 46px;
-        font-size: 24px;
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
     }
 
     .cp-brand-text {
-        font-size: 23px;
+        font-size: 19px;
     }
 
     .cp-brand-text small,
@@ -994,10 +994,10 @@ a {
     }
 
     .cp-sidebar-link {
-        padding: 10px 0;
+        padding: 8px 0;
         border-left: 0;
-        border-bottom: 4px solid transparent;
-        font-size: 18px;
+        border-bottom: 3px solid transparent;
+        font-size: 15px;
     }
 
     .cp-sidebar-link.active {
@@ -1008,7 +1008,7 @@ a {
     .cp-sidebar-user {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 10px;
         margin: 0 0 0 auto;
         padding: 0;
         border-top: 0;
@@ -1021,7 +1021,7 @@ a {
 
     .cp-sidebar-user button.cp-logout {
         width: auto;
-        font-size: 17px;
+        font-size: 14px;
     }
 
     .cp-main {
@@ -1029,30 +1029,30 @@ a {
     }
 
     .cp-content {
-        padding: 38px 24px 56px;
+        padding: 26px 18px 44px;
     }
 }
 
 @media (max-width: 767.98px) {
     body {
-        font-size: 19px;
+        font-size: 15px;
     }
 
     .cp-page-head {
-        margin-bottom: 28px;
+        margin-bottom: 20px;
     }
 
     .cp-table {
-        font-size: 18px;
+        font-size: 14px;
     }
 
     .cp-table tbody td {
-        padding: 20px 14px;
+        padding: 12px 10px;
     }
 
     .cp-form-card,
     .cp-mods-card {
-        padding: 26px 20px;
+        padding: 18px 14px;
     }
 
     .cp-form-grid {
@@ -1069,21 +1069,21 @@ a {
     }
 
     .cp-delete-card {
-        padding: 26px 22px;
+        padding: 18px 16px;
     }
 
     .cp-login-card {
-        padding: 36px 26px;
+        padding: 24px 18px;
     }
 
     .cp-login-title {
-        font-size: 38px;
+        font-size: 27px;
     }
 
     .cp-terminal-body {
         height: 60vh;
-        min-height: 380px;
-        padding: 20px;
-        font-size: 15px;
+        min-height: 320px;
+        padding: 14px;
+        font-size: 12px;
     }
 }

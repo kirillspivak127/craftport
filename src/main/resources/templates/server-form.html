@@ -87,6 +87,15 @@
                     </div>
 
                     <div class="cp-field">
+                        <label for="onlineMode">Online mode</label>
+                        <select class="cp-select" id="onlineMode" name="onlineMode">
+                            <option value="true" th:selected="${form.onlineMode == 'true'}">Включён</option>
+                            <option value="false" th:selected="${form.onlineMode == 'false'}">Выключен</option>
+                        </select>
+                        <p class="cp-field-help">Для нелицензионных клиентов выбери «Выключен».</p>
+                    </div>
+
+                    <div class="cp-field">
                         <label for="memory">Память</label>
                         <input class="cp-input" id="memory" name="memory" type="text" th:value="${form.memory}"
                             placeholder="2G" required>

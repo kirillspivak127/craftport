@@ -28,6 +28,10 @@ public final class ComposeRenderer {
 			extraEnv.append("\n      MODRINTH_DOWNLOAD_DEPENDENCIES: \"required\"");
 		}
 
+		if (!isOnlineMode(server)) {
+			extraEnv.append("\n      ONLINE_MODE: \"FALSE\"");
+		}
+
 		var loaderVersion = server.loader().version();
 		if (loaderVersion != null && !loaderVersion.isBlank()) {
 			switch (server.loader().type()) {
@@ -65,6 +69,17 @@ public final class ComposeRenderer {
 				server.minecraft(),
 				server.memory(),
 				extraEnv);
+	}
+
+	private static boolean isOnlineMode(ServerDefinition server) {
+		var value = server.serverProperties().get("online-mode");
+		if (value == null) {
+			return true;
+		}
+		if (value instanceof Boolean bool) {
+			return bool;
+		}
+		return !"false".equalsIgnoreCase(String.valueOf(value).trim());
 	}
 
 	private ComposeRenderer() {

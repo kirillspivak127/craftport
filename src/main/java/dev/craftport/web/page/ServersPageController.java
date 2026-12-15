@@ -131,10 +131,11 @@ public class ServersPageController {
             @RequestParam(defaultValue = "") String maxPlayers,
             @RequestParam(defaultValue = "") String whitelist,
             @RequestParam(defaultValue = "") String ops,
+            @RequestParam(defaultValue = "true") String onlineMode,
             Model model,
             RedirectAttributes redirectAttributes) {
         var form = formMap(id, name, host, port, minecraft, loaderType, loaderVersion, memory, motd, maxPlayers,
-                whitelist, ops);
+                whitelist, ops, onlineMode);
 
         try {
             var server = buildServer(id, form, List.of(), Map.of());
@@ -171,10 +172,11 @@ public class ServersPageController {
             @RequestParam(defaultValue = "") String maxPlayers,
             @RequestParam(defaultValue = "") String whitelist,
             @RequestParam(defaultValue = "") String ops,
+            @RequestParam(defaultValue = "true") String onlineMode,
             Model model,
             RedirectAttributes redirectAttributes) {
         var form = formMap(id, name, host, port, minecraft, loaderType, loaderVersion, memory, motd, maxPlayers,
-                whitelist, ops);
+                whitelist, ops, onlineMode);
 
         try {
             var existing = serverService.get(id);
@@ -388,6 +390,8 @@ public class ServersPageController {
         }
 
         var loaderVersion = form.get("loaderVersion");
+        var properties = new LinkedHashMap<String, Object>(serverProperties);
+        properties.put("online-mode", !"false".equalsIgnoreCase(form.get("onlineMode")));
         return new ServerDefinition(
                 id.trim(),
                 form.get("name").trim(),
@@ -401,7 +405,7 @@ public class ServersPageController {
                 parseList(form.get("whitelist")),
                 parseList(form.get("ops")),
                 mods,
-                serverProperties);
+                properties);
     }
 
     private ServerDefinition withMods(ServerDefinition server, List<ModEntry> mods) {
@@ -449,7 +453,8 @@ public class ServersPageController {
             String motd,
             String maxPlayers,
             String whitelist,
-            String ops) {
+            String ops,
+            String onlineMode) {
         var form = new LinkedHashMap<String, String>();
         form.put("id", id);
         form.put("name", name);
@@ -463,6 +468,7 @@ public class ServersPageController {
         form.put("maxPlayers", maxPlayers);
         form.put("whitelist", whitelist);
         form.put("ops", ops);
+        form.put("onlineMode", onlineMode);
         return form;
     }
 
@@ -479,7 +485,19 @@ public class ServersPageController {
                 server.motd(),
                 String.valueOf(server.maxPlayers()),
                 String.join("\n", server.whitelist()),
-                String.join("\n", server.ops()));
+                String.join("\n", server.ops()),
+                isOnlineMode(server.serverProperties()) ? "true" : "false");
+    }
+
+    private boolean isOnlineMode(Map<String, Object> serverProperties) {
+        var value = serverProperties.get("online-mode");
+        if (value == null) {
+            return true;
+        }
+        if (value instanceof Boolean bool) {
+            return bool;
+        }
+        return !"false".equalsIgnoreCase(String.valueOf(value).trim());
     }
 
     private ContainerStatus status(String id) {
@@ -492,7 +510,7 @@ public class ServersPageController {
     }
 
     private Map<String, String> defaultForm() {
-        return formMap("", "", "main", "25565", "1.21.1", "FABRIC", "", "2G", "", "10", "", "");
+        return formMap("", "", "main", "25565", "1.21.1", "FABRIC", "", "2G", "", "10", "", "", "true");
     }
 
     private int parseNumber(String value, String field) {
