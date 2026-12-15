@@ -1,0 +1,8 @@
+.git
+target
+servers
+deploy/.env
+*.db
+*.db.*
+.idea
+*.iml
