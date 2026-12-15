@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import dev.craftport.domain.ServerDefinition;
 import dev.craftport.render.ComposeRenderer;
+import dev.craftport.render.ServerAccessRenderer;
 import dev.craftport.render.ServerPropertiesRenderer;
 
 @Component
@@ -39,6 +40,24 @@ public class LocalDockerDriver implements HostDriver {
                     dataDir.resolve("server.properties"),
                     ServerPropertiesRenderer.render(server),
                     StandardCharsets.UTF_8);
+
+            if (server.onlineMode()) {
+                if (server.whitelist().isEmpty()) {
+                    Files.writeString(dataDir.resolve("whitelist.json"), "[]", StandardCharsets.UTF_8);
+                }
+                if (server.ops().isEmpty()) {
+                    Files.writeString(dataDir.resolve("ops.json"), "[]", StandardCharsets.UTF_8);
+                }
+            } else {
+                Files.writeString(
+                        dataDir.resolve("whitelist.json"),
+                        ServerAccessRenderer.whitelistJson(server),
+                        StandardCharsets.UTF_8);
+                Files.writeString(
+                        dataDir.resolve("ops.json"),
+                        ServerAccessRenderer.opsJson(server),
+                        StandardCharsets.UTF_8);
+            }
         } catch (IOException e) {
             throw new DockerException(
                     "cannot sync server '" + server.id() + "': " + e.getMessage(), e);

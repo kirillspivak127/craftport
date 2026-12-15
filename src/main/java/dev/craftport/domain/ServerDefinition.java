@@ -64,4 +64,15 @@ public record ServerDefinition(String id, String name, String host, int port, St
             throw new IllegalArgumentException("vanilla server cannot have mods: " + id);
         }
     }
+
+    public boolean onlineMode() {
+        var value = serverProperties.get("online-mode");
+        if (value == null) {
+            return true;
+        }
+        if (value instanceof Boolean bool) {
+            return bool;
+        }
+        return !"false".equalsIgnoreCase(String.valueOf(value).trim());
+    }
 }

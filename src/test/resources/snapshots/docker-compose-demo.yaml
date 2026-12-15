@@ -11,6 +11,8 @@ services:
       VERSION: "1.21.1"
       MEMORY: 6G
       WHITELIST: "Notch,Herobrine"
+      EXISTING_WHITELIST_FILE: "SYNCHRONIZE"
       OPS: "Notch"
+      EXISTING_OPS_FILE: "SYNCHRONIZE"
     volumes:
       - ../data:/data

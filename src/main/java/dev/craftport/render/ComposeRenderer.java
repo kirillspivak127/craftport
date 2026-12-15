@@ -9,11 +9,20 @@ public final class ComposeRenderer {
 		var javaTag = JavaVersionMapper.map(server.minecraft()).imageTag();
 
 		var extraEnv = new StringBuilder();
-		if (!server.whitelist().isEmpty()) {
-			extraEnv.append("\n      WHITELIST: \"%s\"".formatted(String.join(",", server.whitelist())));
-		}
-		if (!server.ops().isEmpty()) {
-			extraEnv.append("\n      OPS: \"%s\"".formatted(String.join(",", server.ops())));
+		if (server.onlineMode()) {
+			if (!server.whitelist().isEmpty()) {
+				extraEnv.append("\n      WHITELIST: \"%s\"".formatted(String.join(",", server.whitelist())));
+				extraEnv.append("\n      EXISTING_WHITELIST_FILE: \"SYNCHRONIZE\"");
+			}
+			if (!server.ops().isEmpty()) {
+				extraEnv.append("\n      OPS: \"%s\"".formatted(String.join(",", server.ops())));
+				extraEnv.append("\n      EXISTING_OPS_FILE: \"SYNCHRONIZE\"");
+			}
+		} else {
+			if (!server.whitelist().isEmpty()) {
+				extraEnv.append("\n      ENABLE_WHITELIST: \"true\"");
+			}
+			extraEnv.append("\n      ONLINE_MODE: \"FALSE\"");
 		}
 
 		var serverMods = server.mods().stream()
@@ -26,10 +35,6 @@ public final class ComposeRenderer {
 		if (!serverMods.isEmpty()) {
 			extraEnv.append("\n      MODRINTH_PROJECTS: \"%s\"".formatted(String.join(",", serverMods)));
 			extraEnv.append("\n      MODRINTH_DOWNLOAD_DEPENDENCIES: \"required\"");
-		}
-
-		if (!isOnlineMode(server)) {
-			extraEnv.append("\n      ONLINE_MODE: \"FALSE\"");
 		}
 
 		var loaderVersion = server.loader().version();
@@ -69,17 +74,6 @@ public final class ComposeRenderer {
 				server.minecraft(),
 				server.memory(),
 				extraEnv);
-	}
-
-	private static boolean isOnlineMode(ServerDefinition server) {
-		var value = server.serverProperties().get("online-mode");
-		if (value == null) {
-			return true;
-		}
-		if (value instanceof Boolean bool) {
-			return bool;
-		}
-		return !"false".equalsIgnoreCase(String.valueOf(value).trim());
 	}
 
 	private ComposeRenderer() {

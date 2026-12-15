@@ -486,18 +486,7 @@ public class ServersPageController {
                 String.valueOf(server.maxPlayers()),
                 String.join("\n", server.whitelist()),
                 String.join("\n", server.ops()),
-                isOnlineMode(server.serverProperties()) ? "true" : "false");
-    }
-
-    private boolean isOnlineMode(Map<String, Object> serverProperties) {
-        var value = serverProperties.get("online-mode");
-        if (value == null) {
-            return true;
-        }
-        if (value instanceof Boolean bool) {
-            return bool;
-        }
-        return !"false".equalsIgnoreCase(String.valueOf(value).trim());
+                server.onlineMode() ? "true" : "false");
     }
 
     private ContainerStatus status(String id) {
