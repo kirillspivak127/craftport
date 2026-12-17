@@ -21,92 +21,102 @@
                 <div th:if="${error}" class="cp-notice cp-notice-error" th:text="${error}"></div>
             </div>
 
-            <div id="servers-panel" th:fragment="servers-panel" class="cp-panel"
-                hx-get="/servers/panel" hx-trigger="every 5s" hx-swap="outerHTML">
-            <div th:if="${!#lists.isEmpty(servers)}" class="cp-card">
-                <div class="table-responsive">
-                    <table class="table cp-table align-middle">
-                        <thead>
-                            <tr>
-                                <th class="ps-4">Сервер</th>
-                                <th>Доступ</th>
-                                <th>Версия</th>
-                                <th>Loader</th>
-                                <th>Память / игроки</th>
-                                <th>Статус</th>
-                                <th class="text-end pe-4">Действия</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr th:each="server : ${servers}" th:with="status=${statuses[server.id]}">
-                                <td class="ps-4">
-                                    <div class="cp-name" th:text="${server.name}"></div>
-                                    <div class="cp-id" th:text="${server.id}"></div>
-                                </td>
-                                <td>
-                                    <div class="cp-cell-main" th:text="${server.host}"></div>
-                                    <div class="cp-cell-sub cp-mono" th:text="${server.port}"></div>
-                                </td>
-                                <td><span class="cp-version" th:text="${server.minecraft}"></span></td>
-                                <td>
-                                    <span class="cp-loader" th:text="${server.loader.type}"></span>
-                                    <span class="cp-loader-version"
-                                        th:if="${server.loader.version != null and !server.loader.version.isBlank()}"
-                                        th:text="${server.loader.version}"></span>
-                                </td>
-                                <td>
-                                    <div class="cp-cell-main cp-mono" th:text="${server.memory}"></div>
-                                    <div class="cp-cell-sub" th:text="${server.maxPlayers} + ' игроков'"></div>
-                                </td>
-                                <td>
-                                    <span class="status-badge"
-                                        th:classappend="${status.name() == 'RUNNING' ? 'status-running' : (status.name() == 'UNKNOWN' ? 'status-unknown' : 'status-stopped')}"
-                                        th:text="${status.name() == 'RUNNING' ? 'Работает' : (status.name() == 'EXITED' ? 'Остановлен' : (status.name() == 'NOT_FOUND' ? 'Не развёрнут' : 'Неизвестно'))}"></span>
-                                </td>
-                                <td class="text-end pe-4">
-                                    <div class="cp-actions">
-                                        <form th:if="${status.name() == 'RUNNING'}"
-                                            th:action="@{/servers/{id}/stop(id=${server.id})}" method="post"
-                                            th:attr="hx-post=@{/servers/{id}/stop(id=${server.id})}"
-                                            hx-target="#flash" hx-swap="innerHTML"
-                                            hx-disabled-elt="find button" hx-indicator="find button"
-                                            hx-confirm="Остановить сервер?">
-                                            <button type="submit" class="btn btn-cp btn-cp-danger btn-sm">
-                                                Остановить
-                                                <span class="cp-spinner htmx-indicator" aria-hidden="true"></span>
-                                            </button>
-                                        </form>
-                                        <form th:unless="${status.name() == 'RUNNING'}"
-                                            th:action="@{/servers/{id}/deploy(id=${server.id})}" method="post"
-                                            th:attr="hx-post=@{/servers/{id}/deploy(id=${server.id})}"
-                                            hx-target="#flash" hx-swap="innerHTML"
-                                            hx-disabled-elt="find button" hx-indicator="find button">
-                                            <button type="submit" class="btn btn-cp btn-cp-primary btn-sm">
-                                                Развернуть
-                                                <span class="cp-spinner htmx-indicator" aria-hidden="true"></span>
-                                            </button>
-                                        </form>
-                                        <a th:if="${status.name() == 'RUNNING' or status.name() == 'EXITED'}"
-                                            th:href="@{/servers/{id}/logs(id=${server.id})}"
-                                            class="btn btn-cp btn-cp-ghost btn-sm">Логи</a>
-                                        <a th:href="@{/servers/{id}/edit(id=${server.id})}"
-                                            class="btn btn-cp btn-cp-ghost btn-sm">Изменить</a>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <div id="servers-panel" th:fragment="servers-panel" class="cp-panel" hx-get="/servers/panel"
+                hx-trigger="refresh-servers from:body" hx-swap="outerHTML">
+                <div th:if="${!#lists.isEmpty(servers)}" class="cp-card">
+                    <div class="table-responsive">
+                        <table class="table cp-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th class="ps-4">Сервер</th>
+                                    <th>Доступ</th>
+                                    <th>Версия</th>
+                                    <th>Loader</th>
+                                    <th>Память / игроки</th>
+                                    <th>Статус</th>
+                                    <th class="text-end pe-4">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="server : ${servers}" th:with="status=${statuses[server.id]}">
+                                    <td class="ps-4">
+                                        <div class="cp-name" th:text="${server.name}"></div>
+                                        <div class="cp-id" th:text="${server.id}"></div>
+                                    </td>
+                                    <td>
+                                        <div class="cp-cell-main" th:text="${server.host}"></div>
+                                        <div class="cp-cell-sub cp-mono" th:text="${server.port}"></div>
+                                    </td>
+                                    <td><span class="cp-version" th:text="${server.minecraft}"></span></td>
+                                    <td>
+                                        <span class="cp-loader" th:text="${server.loader.type}"></span>
+                                        <span class="cp-loader-version"
+                                            th:if="${server.loader.version != null and !server.loader.version.isBlank()}"
+                                            th:text="${server.loader.version}"></span>
+                                    </td>
+                                    <td>
+                                        <div class="cp-cell-main cp-mono" th:text="${server.memory}"></div>
+                                        <div class="cp-cell-sub" th:text="${server.maxPlayers} + ' игроков'"></div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge"
+                                            th:classappend="${status.name() == 'RUNNING' ? 'status-running' : (status.name() == 'STARTING' ? 'status-starting' : (status.name() == 'UNHEALTHY' ? 'status-unhealthy' : (status.name() == 'UNKNOWN' ? 'status-unknown' : 'status-stopped')))}"
+                                            th:text="${status.name() == 'RUNNING' ? 'Работает' : (status.name() == 'STARTING' ? 'Запускается' : (status.name() == 'UNHEALTHY' ? 'Не отвечает' : (status.name() == 'EXITED' ? 'Остановлен' : (status.name() == 'NOT_FOUND' ? 'Не развёрнут' : 'Неизвестно'))))}"></span>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <div class="cp-actions">
+                                            <form th:if="${status.name() == 'RUNNING' or status.name() == 'STARTING' or status.name() == 'UNHEALTHY' or status.name() == 'EXITED'}"
+                                                th:action="@{/servers/{id}/restart(id=${server.id})}" method="post"
+                                                th:attr="hx-post=@{/servers/{id}/restart(id=${server.id})}"
+                                                hx-target="#flash" hx-swap="innerHTML" hx-disabled-elt="find button"
+                                                hx-indicator="find button" hx-confirm="Перезапустить сервер?">
+                                                <button type="submit" class="btn btn-cp btn-cp-ghost btn-sm">
+                                                    Перезапустить
+                                                    <span class="cp-spinner htmx-indicator" aria-hidden="true"></span>
+                                                </button>
+                                            </form>
+                                            <form th:if="${status.name() == 'RUNNING' or status.name() == 'STARTING' or status.name() == 'UNHEALTHY'}"
+                                                th:action="@{/servers/{id}/stop(id=${server.id})}" method="post"
+                                                th:attr="hx-post=@{/servers/{id}/stop(id=${server.id})}"
+                                                hx-target="#flash" hx-swap="innerHTML" hx-disabled-elt="find button"
+                                                hx-indicator="find button" hx-confirm="Остановить сервер?">
+                                                <button type="submit" class="btn btn-cp btn-cp-danger btn-sm">
+                                                    Остановить
+                                                    <span class="cp-spinner htmx-indicator" aria-hidden="true"></span>
+                                                </button>
+                                            </form>
+                                            <form th:if="${status.name() == 'EXITED' or status.name() == 'NOT_FOUND' or status.name() == 'UNKNOWN'}"
+                                                th:action="@{/servers/{id}/deploy(id=${server.id})}" method="post"
+                                                th:attr="hx-post=@{/servers/{id}/deploy(id=${server.id})}"
+                                                hx-target="#flash" hx-swap="innerHTML" hx-disabled-elt="find button"
+                                                hx-indicator="find button">
+                                                <button type="submit" class="btn btn-cp btn-cp-primary btn-sm">
+                                                    Развернуть
+                                                    <span class="cp-spinner htmx-indicator" aria-hidden="true"></span>
+                                                </button>
+                                            </form>
+                                            <a th:if="${status.name() == 'RUNNING' or status.name() == 'STARTING' or status.name() == 'UNHEALTHY' or status.name() == 'EXITED'}"
+                                                th:href="@{/servers/{id}/logs(id=${server.id})}"
+                                                class="btn btn-cp btn-cp-ghost btn-sm">Логи</a>
+                                            <a th:href="@{/servers/{id}/edit(id=${server.id})}"
+                                                class="btn btn-cp btn-cp-ghost btn-sm">Изменить</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
 
-            <div th:if="${#lists.isEmpty(servers)}" class="cp-empty">
-                <div class="cp-kicker">Пусто</div>
-                <h2>Серверов пока нет</h2>
-                <p>Создай первый Minecraft-сервер, чтобы управлять им из панели.</p>
-                <a th:href="@{/servers/new}" class="btn btn-cp btn-cp-primary">Создать сервер</a>
-            </div>
+                <div th:if="${#lists.isEmpty(servers)}" class="cp-empty">
+                    <div class="cp-kicker">Пусто</div>
+                    <h2>Серверов пока нет</h2>
+                    <p>Создай первый Minecraft-сервер, чтобы управлять им из панели.</p>
+                    <a th:href="@{/servers/new}" class="btn btn-cp btn-cp-primary">Создать сервер</a>
+                </div>
             </div>
         </main>
     </div>
 </body>
+
 </html>

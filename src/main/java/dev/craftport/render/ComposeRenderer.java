@@ -66,7 +66,13 @@ public final class ComposeRenderer {
 				      MEMORY: %s%s
 				    volumes:
 				      - ../data:/data
-				""".stripIndent().formatted(
+				    healthcheck:
+				      test: ["CMD", "mc-health"]
+				      interval: 10s
+				      timeout: 5s
+				      retries: 60
+				      start_period: 300s
+				""".formatted(
 				javaTag,
 				server.id(),
 				server.port(),

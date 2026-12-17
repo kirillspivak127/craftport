@@ -339,6 +339,14 @@ a {
     color: var(--cp-accent);
 }
 
+.status-starting {
+    color: #a16207;
+}
+
+.status-unhealthy {
+    color: #b9382f;
+}
+
 .status-stopped {
     color: var(--cp-muted);
 }

@@ -21,8 +21,8 @@
                     <div class="cp-title-row">
                         <h1 class="cp-page-title" th:text="${server.name}">Сервер</h1>
                         <span class="status-badge"
-                            th:classappend="${status.name() == 'RUNNING' ? 'status-running' : (status.name() == 'UNKNOWN' ? 'status-unknown' : 'status-stopped')}"
-                            th:text="${status.name() == 'RUNNING' ? 'Работает' : (status.name() == 'EXITED' ? 'Остановлен' : (status.name() == 'NOT_FOUND' ? 'Не развёрнут' : 'Неизвестно'))}"></span>
+                            th:classappend="${status.name() == 'RUNNING' ? 'status-running' : (status.name() == 'STARTING' ? 'status-starting' : (status.name() == 'UNHEALTHY' ? 'status-unhealthy' : (status.name() == 'UNKNOWN' ? 'status-unknown' : 'status-stopped')))}"
+                            th:text="${status.name() == 'RUNNING' ? 'Работает' : (status.name() == 'STARTING' ? 'Запускается' : (status.name() == 'UNHEALTHY' ? 'Не отвечает' : (status.name() == 'EXITED' ? 'Остановлен' : (status.name() == 'NOT_FOUND' ? 'Не развёрнут' : 'Неизвестно'))))}"></span>
                     </div>
                     <div class="cp-id cp-id-line" th:text="${server.id}"></div>
                 </div>

@@ -16,3 +16,9 @@ services:
       EXISTING_OPS_FILE: "SYNCHRONIZE"
     volumes:
       - ../data:/data
+    healthcheck:
+      test: ["CMD", "mc-health"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 300s

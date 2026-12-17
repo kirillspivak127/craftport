@@ -310,9 +310,33 @@ public class ServersPageController {
     ResponseEntity<String> deployHtmx(@PathVariable String id) {
         try {
             deploymentService.deploy(id);
-            return ResponseEntity.ok().header("HX-Redirect", "/").build();
+            return noticeResponse("cp-notice-success", "Сервер развёрнут");
         } catch (RuntimeException e) {
             log.warn("deploy server {} failed: {}", id, e.getMessage());
+            return errorResponse(e);
+        }
+    }
+
+    @PostMapping("/servers/{id}/restart")
+    String restart(@PathVariable String id, RedirectAttributes redirectAttributes) {
+        try {
+            deploymentService.restart(id);
+            redirectAttributes.addFlashAttribute("message", "Сервер перезапущен");
+        } catch (RuntimeException e) {
+            log.warn("restart server {} failed: {}", id, e.getMessage());
+            redirectAttributes.addFlashAttribute("error", errorMessage(e));
+        }
+        return "redirect:/";
+    }
+
+    @PostMapping(value = "/servers/{id}/restart", headers = "HX-Request=true")
+    @ResponseBody
+    ResponseEntity<String> restartHtmx(@PathVariable String id) {
+        try {
+            deploymentService.restart(id);
+            return noticeResponse("cp-notice-success", "Сервер перезапущен");
+        } catch (RuntimeException e) {
+            log.warn("restart server {} failed: {}", id, e.getMessage());
             return errorResponse(e);
         }
     }
@@ -334,7 +358,7 @@ public class ServersPageController {
     ResponseEntity<String> stopHtmx(@PathVariable String id) {
         try {
             deploymentService.stop(id);
-            return ResponseEntity.ok().header("HX-Redirect", "/").build();
+            return noticeResponse("cp-notice-success", "Сервер остановлен");
         } catch (RuntimeException e) {
             log.warn("stop server {} failed: {}", id, e.getMessage());
             return errorResponse(e);
@@ -345,7 +369,10 @@ public class ServersPageController {
     String logs(@PathVariable String id, Model model) {
         var server = serverService.get(id);
         var status = status(id);
-        var hasContainer = status == ContainerStatus.RUNNING || status == ContainerStatus.EXITED;
+        var hasContainer = status == ContainerStatus.RUNNING
+                || status == ContainerStatus.STARTING
+                || status == ContainerStatus.UNHEALTHY
+                || status == ContainerStatus.EXITED;
         var logs = "";
 
         if (hasContainer) {
@@ -574,5 +601,15 @@ public class ServersPageController {
             return "Не удалось выполнить операцию Docker";
         }
         return "Не удалось выполнить операцию";
+    }
+
+    private ResponseEntity<String> noticeResponse(String cssClass, String message) {
+        var notice = "<div class=\"cp-notice " + cssClass + "\">"
+                + HtmlUtils.htmlEscape(message)
+                + "</div>";
+        return ResponseEntity.ok()
+                .contentType(MediaType.TEXT_HTML)
+                .header("HX-Trigger", "refresh-servers")
+                .body(notice);
     }
 }

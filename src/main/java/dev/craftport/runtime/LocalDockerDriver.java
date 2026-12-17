@@ -72,7 +72,8 @@ public class LocalDockerDriver implements HostDriver {
         try {
             var log = Files.createTempFile("craftport-compose-", ".log");
             var process = new ProcessBuilder(
-                    "docker", "compose", "-p", "craftport-" + serverId, "up", "-d", "--remove-orphans")
+                    "docker", "compose", "-p", "craftport-" + serverId, "up", "-d", "--remove-orphans", "--wait",
+                    "--wait-timeout", "900")
                     .directory(artifactsDir.toFile())
                     .redirectErrorStream(true)
                     .redirectOutput(log.toFile())
@@ -125,7 +126,9 @@ public class LocalDockerDriver implements HostDriver {
         try {
             var log = Files.createTempFile("craftport-compose-", ".log");
             var process = new ProcessBuilder(
-                    "docker", "inspect", "--format", "{{.State.Status}}", "craftport-" + serverId)
+                    "docker", "inspect", "--format",
+                    "{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{end}}",
+                    "craftport-" + serverId)
                     .redirectErrorStream(true)
                     .redirectOutput(log.toFile())
                     .start();
@@ -139,12 +142,29 @@ public class LocalDockerDriver implements HostDriver {
                 return ContainerStatus.NOT_FOUND;
             }
 
-            var output = Files.readString(log);
-            return switch (output.trim()) {
-                case "running" -> ContainerStatus.RUNNING;
-                case "created", "exited" -> ContainerStatus.EXITED;
-                default -> ContainerStatus.UNKNOWN;
-            };
+            var parts = Files.readString(log).trim().split("\\|", -1);
+            var state = parts[0];
+            var health = parts.length > 1 ? parts[1] : "";
+
+            if ("running".equals(state)) {
+                if (health.isEmpty() || "healthy".equals(health)) {
+                    return ContainerStatus.RUNNING;
+                }
+                if ("starting".equals(health)) {
+                    return ContainerStatus.STARTING;
+                }
+                if ("unhealthy".equals(health)) {
+                    return ContainerStatus.UNHEALTHY;
+                }
+                return ContainerStatus.UNKNOWN;
+            }
+            if ("restarting".equals(state)) {
+                return ContainerStatus.STARTING;
+            }
+            if ("created".equals(state) || "exited".equals(state) || "dead".equals(state)) {
+                return ContainerStatus.EXITED;
+            }
+            return ContainerStatus.UNKNOWN;
         } catch (IOException | InterruptedException e) {
             throw new DockerException("cannot get server status '" + serverId + "': " + e.getMessage(), e);
         }
